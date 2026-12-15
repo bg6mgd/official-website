@@ -25,6 +25,10 @@
     </div>
 </template>
 <script>
+import asset0 from '@/assets/img/service1.jpg'
+import asset1 from '@/assets/img/service2.jpg'
+import asset2 from '@/assets/img/service3.jpg'
+import asset3 from '@/assets/img/service4.jpg'
 import { WOW } from 'wowjs';
 export default {
     name: 'Service',
@@ -35,22 +39,22 @@ export default {
                     id: 'section-1',
                     title: '软件定制开发',
                     eng_title: 'Customize App',
-                    img: require('@/assets/img/service1.jpg')
+                    img: asset0
                 },{
                     id: 'section-2',
                     title: 'IT外包服务',
                     eng_title: 'Outsourcing',
-                    img: require('@/assets/img/service2.jpg')
+                    img: asset1
                 },{
                     id: 'section-3',
                     title: '网上商城建设',
                     eng_title: 'eCommerce Site',
-                    img: require('@/assets/img/service3.jpg')
+                    img: asset2
                 },{
                     id: 'section-4',
                     title: 'iOS应用定制开发',
                     eng_title: 'iOS App Dev',
-                    img: require('@/assets/img/service4.jpg')
+                    img: asset3
                 }
             ]
         }
@@ -63,7 +67,7 @@ export default {
         ServiceClick(id){
             this.$router.push({
                 name: 'servicedetail',
-                params: {
+                query: {
                     id: id
                 }
             })

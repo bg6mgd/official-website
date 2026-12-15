@@ -1,23 +1,22 @@
-# official-website
+# Official website — Vue 3 / Vite migration
 
-> 响应式企业官方网站模板，使用vue全家桶开发
+Migration candidate; original page content and Bootstrap 3 / Swiper 4 / WOW animation are retained for visual compatibility. These legacy browser libraries still require a separate security and functionality review. Template map credentials were removed; configure an authorized HTTPS Baidu Maps script and real coordinates before enabling the map.
 
-## 技术要点
+## Windows (Node.js 26)
 
-``` bash
-# bootstarp——整体框架，主要用到了栅格系统和一些组件
-
-# swiper——轮播插件
-
-# wow.js+animate.css——网站的整体动画插件
-
-# axios——ajax请求
-
-# vue-router——路由
-
-# vuex——状态管理（项目没有用到）
-
-# session storage——本地存储
-
-# 对可复用的组件进行了封装，对api接口进行了封装
+```powershell
+npm.cmd install
+npm.cmd run dev
 ```
+
+Open http://127.0.0.1:8080. To build: `npm.cmd run build`; preview output: `npm.cmd run preview` (port 4173). Commit the generated package-lock.json after validating dependencies. No legacy OpenSSL flag is required.
+
+## Docker
+
+```sh
+docker compose up -d --build
+docker compose ps
+```
+
+Open http://127.0.0.1:8088. Optional SITE_BIND/SITE_PORT variables control the published address. The original master is unchanged. Validate navigation, mobile menu, slideshow, service detail, images, animations, browser console, npm audit and Docker build before merging.
+

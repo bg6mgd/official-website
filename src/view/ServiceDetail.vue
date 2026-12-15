@@ -11,7 +11,7 @@
               v-for="(item,index) in serviceNavList"
               :key="index"
             >
-              <a :href="'#'+item.id">{{item.title}}</a>
+              <a :href="'#'+item.id" @click.prevent="id = item.id; scrollToSection(item.id)">{{item.title}}</a>
             </li>
           </ul>
         </div>
@@ -85,11 +85,16 @@ export default {
       ]
     };
   },
+  methods: {
+    scrollToSection(id) {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+    }
+  },
   mounted() {
-    this.id = this.$route.params.id;
-    var top = document.getElementById(this.id).offsetTop;
-    $(window).scrollTop(top + 300);
-    $("#myNav").affix({
+    this.id = this.serviceNavList.some(item => item.id === this.$route.query.id) ? this.$route.query.id : 'section-1';
+    const target = document.getElementById(this.id);
+    if (target) window.scrollTo(0, target.offsetTop + 300);
+    window.jQuery("#myNav").affix({
       offset: {
         top: 300
       }

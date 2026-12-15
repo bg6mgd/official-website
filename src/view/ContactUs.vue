@@ -47,13 +47,17 @@
 </template>
 <script>
 import { WOW } from 'wowjs'
-import BMap from "BMap";
+
 export default {
   name: "ContactUs",
   data() {
     return {};
   },
   mounted() {
+    const wow = new WOW();
+    wow.init();
+    const BMap = window.BMap;
+    if (!BMap?.Map) return;
     var map = new BMap.Map("map"); // 创建地图实例
     var point = new BMap.Point(116.301841,40.156506); // 创建点坐标
     map.centerAndZoom(point, 18); // 初始化地图，设置中心点坐标和地图级别
@@ -70,8 +74,7 @@ export default {
       opts
     ); // 创建信息窗口对象
     map.openInfoWindow(infoWindow, map.getCenter()); // 打开信息窗口
-    var wow = new WOW();
-    wow.init();
+
   }
 };
 </script>

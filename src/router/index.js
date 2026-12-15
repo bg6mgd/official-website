@@ -1,16 +1,15 @@
-import Vue from 'vue'
-import Router from 'vue-router'
-Vue.use(Router)
+import { createRouter, createWebHashHistory } from 'vue-router'
 
-export default new Router({
+export default createRouter({
+  history: createWebHashHistory(),
   routes: [
     {
-      path: '*',
+      path: '/:pathMatch(.*)*',
       redirect: '/'
     }, {
       path: '/',
       name: 'PageView',
-      component: resolve => require(['@/view/PageView'], resolve),
+      component: () => import('@/view/PageView.vue'),
       children: [
         {
           path: '/',
@@ -18,14 +17,14 @@ export default new Router({
         }, {
           path: '/home',
           name: 'home',
-          component: resolve => require(['@/view/HomePage'], resolve),
+          component: () => import('@/view/HomePage.vue'),
           meta: {
             title: '首页'
           }
         }, {
           path: '/software',
           name: 'software',
-          component: resolve => require(['@/view/Software'], resolve),
+          component: () => import('@/view/Software.vue'),
           meta: {
             title: '软件产品'
           },
@@ -36,16 +35,16 @@ export default new Router({
             },
             {
               path: '/software/smartTown',
-              name: 'software',
-              component: resolve => require(['@/view/Software_smartTown'], resolve),
+              name: 'smartTown',
+              component: () => import('@/view/Software_smartTown.vue'),
               meta: {
                 title: '软件产品丨智能小镇管理系统'
               }
             },
             {
               path: '/software/bigData',
-              name: 'software',
-              component: resolve => require(['@/view/Software_bigData'], resolve),
+              name: 'bigData',
+              component: () => import('@/view/Software_bigData.vue'),
               meta: {
                 title: '软件产品丨大数据管理系统'
               }
@@ -54,35 +53,35 @@ export default new Router({
         }, {
           path: '/service',
           name: 'service',
-          component: resolve => require(['@/view/Service'], resolve),
+          component: () => import('@/view/Service.vue'),
           meta: {
             title: '相关服务'
           }
         }, {
           path: '/newsinformation',
           name: 'newsinformation',
-          component: resolve => require(['@/view/NewsInformation'], resolve),
+          component: () => import('@/view/NewsInformation.vue'),
           meta: {
             title: '新闻动态'
           }
         }, {
           path: '/companyintroduction',
           name: 'companyintroduction',
-          component: resolve => require(['@/view/CompanyIntroduction'], resolve),
+          component: () => import('@/view/CompanyIntroduction.vue'),
           meta: {
             title: '公司介绍'
           }
         }, {
           path: '/jobchance',
           name: 'jobchance',
-          component: resolve => require(['@/view/JobChance'], resolve),
+          component: () => import('@/view/JobChance.vue'),
           meta: {
             title: '工作机会'
           }
         }, {
           path: '/contactus',
           name: 'contactus',
-          component: resolve => require(['@/view/ContactUs'], resolve),
+          component: () => import('@/view/ContactUs.vue'),
           meta: {
             title: '联系我们'
           }
@@ -90,7 +89,7 @@ export default new Router({
         {
           path: '/servicedetail',
           name: 'servicedetail',
-          component: resolve => require(['@/view/ServiceDetail'],resolve),
+          component: () => import('@/view/ServiceDetail.vue'),
           meta: {
             title: '相关服务'
           }
