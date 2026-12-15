@@ -3,7 +3,7 @@
     <div class="logo">
       <img src="@/assets/img/logo_white.png" alt="logo图">
     </div>
-    <p class="title">公司企业网站模板</p>
+    <p class="title">公司企业网站11模板</p>
     <p class="address_tel_fax">
       <span>地址：公司地址</span>
       <span>Tel：888-888-888</span>

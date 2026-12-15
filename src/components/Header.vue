@@ -10,7 +10,7 @@
           <span class="glyphicon glyphicon-time"></span>7x24小时为您服务
         </div>
         <div class="shejiao pull-right">
-          <span class="glyphicon glyphicon-hand-right"></span>赶快联系我们吧！
+          <span class="glyphicon glyphicon-hand-right"></span>赶11快联系我们吧！
           <span class="glyphicon glyphicon-hand-left"></span>
         </div>
       </div>
